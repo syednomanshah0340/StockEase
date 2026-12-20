@@ -1,0 +1,11 @@
+{
+  "name": "stockease",
+  "version": "1.0.0",
+  "description": "StockEase - a simple inventory management web application",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

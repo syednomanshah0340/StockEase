@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockEase | Inventory Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            <div>
+                <h2>StockEase</h2>
+                <small>Inventory Manager</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-link" data-page="products">▤ Products</button>
+            <button class="nav-link" data-page="stock">⇅ Stock Movement</button>
+            <button class="nav-link" data-page="reports">▥ Reports</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div class="avatar">NA</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Stock Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Manage your inventory efficiently.</p>
+            </div>
+            <div class="top-actions">
+                <span id="current-date"></span>
+                <button class="primary-btn" id="add-product-btn">+ Add Product</button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-card">
+                <div>
+                    <h2>Welcome to StockEase 👋</h2>
+                    <p>Your inventory overview at a glance.</p>
+                </div>
+                <span class="welcome-icon">📦</span>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>Total Products</span>
+                    <h2 id="total-products">0</h2>
+                    <small>Products registered</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Total Stock Units</span>
+                    <h2 id="total-units">0</h2>
+                    <small>Units in inventory</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Low / Out of Stock</span>
+                    <h2 id="low-stock">0</h2>
+                    <small>Need restocking</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Inventory Value</span>
+                    <h2 id="inventory-value">Rs. 0</h2>
+                    <small>Current stock value</small>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Recent Products</h3>
+                        <button class="text-btn" data-goto="products">View All</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-products"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Low Stock Alerts</h3>
+                    </div>
+                    <div id="low-stock-list" class="alert-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="page" id="products">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Product Management</h3>
+                        <p>Add, edit, search and manage products.</p>
+                    </div>
+                    <button class="primary-btn" id="products-add-btn">+ Add Product</button>
+                </div>
+
+                <div class="filters">
+                    <input type="search" id="product-search"
+                           placeholder="Search product name or SKU...">
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                        <option>Electronics</option>
+                        <option>Grocery</option>
+                        <option>Clothing</option>
+                        <option>Stationery</option>
+                        <option>Other</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="">All Stock Status</option>
+                        <option value="available">Available</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table"></tbody>
+                    </table>
+                </div>
+                <div id="products-empty" class="empty-state" hidden>
+                    No products found. Add your first product.
+                </div>
+            </div>
+        </section>
+
+        <!-- STOCK MOVEMENT -->
+        <section class="page" id="stock">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Stock Movement</h3>
+                        <p>Record stock received or issued.</p>
+                    </div>
+                </div>
+
+                <form id="stock-form" class="stock-form">
+                    <label>
+                        Select Product
+                        <select id="movement-product" required>
+                            <option value="">Choose product</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Movement Type
+                        <select id="movement-type" required>
+                            <option value="in">Stock In</option>
+                            <option value="out">Stock Out</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Quantity
+                        <input type="number" id="movement-quantity"
+                               min="1" step="1" required placeholder="Enter quantity">
+                    </label>
+
+                    <label>
+                        Note
+                        <input type="text" id="movement-note"
+                               maxlength="150" placeholder="Optional note">
+                    </label>
+
+                    <button class="primary-btn" type="submit">Save Movement</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Movement History</h3>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="movement-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Inventory Reports</h3>
+                        <p>Review your current inventory performance.</p>
+                    </div>
+                    <button class="primary-btn" id="export-btn">Export CSV</button>
+                </div>
+
+                <div class="report-stats" id="report-stats"></div>
+
+                <h3>Category Summary</h3>
+                <div id="category-summary"></div>
+
+                <h3 class="report-heading">Stock Status</h3>
+                <div id="stock-summary"></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal" hidden>
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2 id="modal-title">Add New Product</h2>
+                <p>Enter product information below.</p>
+            </div>
+            <button type="button" class="close-btn" id="close-modal">×</button>
+        </div>
+
+        <form id="product-form">
+            <input type="hidden" id="edit-id">
+
+            <label>Product Name
+                <input type="text" id="product-name" maxlength="80"
+                       required placeholder="Enter product name">
+            </label>
+
+            <label>SKU / Product Code
+                <input type="text" id="product-sku" maxlength="30"
+                       required placeholder="e.g. ELEC-001">
+            </label>
+
+            <label>Category
+                <select id="product-category" required>
+                    <option value="">Select category</option>
+                    <option>Electronics</option>
+                    <option>Grocery</option>
+                    <option>Clothing</option>
+                    <option>Stationery</option>
+                    <option>Other</option>
+                </select>
+            </label>
+
+            <div class="form-row">
+                <label>Unit Price (Rs.)
+                    <input type="number" id="product-price"
+                           min="0.01" step="0.01" required>
+                </label>
+
+                <label>Initial Quantity
+                    <input type="number" id="product-quantity"
+                           min="0" step="1" required>
+                </label>
+            </div>
+
+            <label>Minimum Stock Level
+                <input type="number" id="product-minimum"
+                       min="0" step="1" required value="5">
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancel-modal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
+
