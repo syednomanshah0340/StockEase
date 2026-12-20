@@ -4,10 +4,10 @@ StockEase is a lightweight web-based inventory management application for small 
 It replaces paper registers and scattered spreadsheets with one simple dashboard that tracks products,
 stock levels, stock movements and basic reports.
 
-> Course project – Software Construction and Development (HCI & Computer Graphics)
+> Course project – Software Construction and Development 
 > Sindh Madressatul Islam University, Karachi
 
-**Group members:** _[Member 1 name – ID]_, _[Member 2 name – ID]_, _[Member 3 name – ID]_
+**Group members:** _[SYED NOMAN SHAH – BSE-24F-032]_, _[KHIZER NAEEM – BSE-25F-103]_, _[HUSSAIN RAZA – BSE-24F-009]_
 **Instructor:** Mahnoor
 
 ## Problem it solves
